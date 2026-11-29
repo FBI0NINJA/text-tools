@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدوات النص - عدّاد كلمات وحذف التشكيل وتصليح الكيبورد</title>
+<meta name="description" content="عدّاد كلمات، حذف التشكيل، تصليح الكتابة بلغة الكيبورد الغلط، تحويل الأرقام وترتيب السطور.">
+<meta name="theme-color" content="#0e1628">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1527169045621990"
+     crossorigin="anonymous"></script>
+<style>:root{--bg:#0b1220;--fg:#e8eefc;--mut:#93a4c7;--card:#131c31;--line:#243251;--inp:#0d1526;--bar:#0e1628;--ac:#38bdf8;--grad:linear-gradient(135deg,#0ea5e9,#6366f1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;min-height:100vh}
+a{color:var(--ac)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{padding:14px 0;border-bottom:1px solid var(--line);background:var(--bar)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font-size:1.1rem}
+nav a{margin-inline-start:14px;text-decoration:none;color:var(--mut);font-size:.95rem}
+.hero{text-align:center;padding:34px 0 14px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.3}
+.hero p{margin:0 auto;max-width:620px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+label{display:block;font-weight:700;margin:10px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--fg);font:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;background:var(--grad);color:#fff;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chip{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);font-weight:600;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ad-slot{margin:16px 0;min-height:0;text-align:center;overflow:hidden}
+.note{color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 34px;color:var(--mut);font-size:.9rem;text-align:center}
+footer a{margin:0 8px}
+.prose h2{margin-top:26px}.prose{padding-bottom:20px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:560px){nav a{margin-inline-start:9px;font-size:.85rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><b>✍️</b>أدوات النص</a><nav><a href="index.html">الرئيسية</a><a href="privacy.html">الخصوصية</a></nav></div></header>
+<main class="wrap">
+
+<section class="hero"><h1>✍️ أدوات النص</h1><p>عدّاد كلمات، حذف التشكيل، تصليح الكتابة بلغة الكيبورد الغلط، تحويل الأرقام، ترتيب السطور وأكتر. كله على جهازك.</p></section>
+<!-- ===== AD SLOT: top (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="top"></div>
+<section class="card">
+<textarea id="t" style="min-height:200px" placeholder="الصق النص هنا أو اكتبه..."></textarea>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:12px" id="stats"></div>
+</section>
+<section class="card"><h2 style="margin:0 0 10px">الأدوات</h2><div class="row" id="tools"></div>
+<div class="row" style="margin-top:14px"><button id="copy">📋 نسخ النتيجة</button><button class="sec" id="undo">↩️ تراجع</button><button class="sec" id="clr">🗑️ مسح</button><span class="note" id="msg"></span></div></section>
+<!-- ===== AD SLOT: middle (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="middle"></div>
+<section class="card prose"><h2 style="margin-top:0">إزاي أستخدمه؟</h2><ul><li>اكتب أو الصق النص، وبعدين دوس على الأداة اللي عايزها. النتيجة بتظهر في نفس الصندوق.</li><li>"كيبورد غلط": لو كتبت بالإنجليزي وانت قصدك عربي (مثلاً <span dir="ltr">hgsghl</span>) أو العكس، الأداة بتحوّله.</li><li>لو ضغطت أداة غلط، دوس "تراجع".</li></ul></section>
+<!-- ===== AD SLOT: bottom (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer><div class="wrap"><a href="index.html">الرئيسية</a> · <a href="privacy.html">سياسة الخصوصية</a><p>© 2026 أدوات النص</p></div></footer>
+<script>
+(function(){var C="ca-pub-1527169045621990",S={top:"",middle:"",bottom:""}; /* ضع رقم وحدة الإعلان (Ad unit ID) من AdSense بين علامتي التنصيص */
+document.querySelectorAll('.ad-slot').forEach(function(el){var id=S[el.dataset.slot];if(!id){el.hidden=true;return}
+el.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+C+'" data-ad-slot="'+id+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},t=$('t'),hist=[];
+var AR="ضصثقفغعهخحجد شسيبلاتنمكط ئءؤرلاىةوزظ".replace(/ /g,'');
+var EN="qwertyuiop[]asdfghjkl;'zxcvbnm,./";
+var ARM={},ENM={};
+var A="ضصثقفغعهخحجدشسيبلاتنمكطئءؤرلاىةوزظ".split(''),E="qwertyuiop[]asdfghjkl;'\\zxcvbnm,./".split('');
+// خريطة مبسطة للأحرف
+var pairs={q:'ض',w:'ص',e:'ث',r:'ق',t:'ف',y:'غ',u:'ع',i:'ه',o:'خ',p:'ح','[':'ج',']':'د',a:'ش',s:'س',d:'ي',f:'ب',g:'ل',h:'ا',j:'ت',k:'ن',l:'م',';':'ك',"'":'ط',z:'ئ',x:'ء',c:'ؤ',v:'ر',b:'لا',n:'ى',m:'ة',',':'و','.':'ز','/':'ظ'};
+var rev={};Object.keys(pairs).forEach(function(k){if(pairs[k].length==1)rev[pairs[k]]=k});
+var AD='٠١٢٣٤٥٦٧٨٩',PD='۰۱۲۳۴۵۶۷۸۹';
+function lines(s){return s.split('\n')}
+var TOOLS=[
+['حذف التشكيل',function(s){return s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')}],
+['حذف التطويل (ـ)',function(s){return s.replace(/\u0640/g,'')}],
+['أرقام عربية ← إنجليزية',function(s){return s.replace(/[٠-٩]/g,function(c){return AD.indexOf(c)}).replace(/[۰-۹]/g,function(c){return PD.indexOf(c)})}],
+['أرقام إنجليزية ← عربية',function(s){return s.replace(/[0-9]/g,function(c){return AD[c]})}],
+['كيبورد غلط (إنجليزي ← عربي)',function(s){return s.split('').map(function(c){var l=c.toLowerCase();return pairs[l]!==undefined?pairs[l]:c}).join('')}],
+['كيبورد غلط (عربي ← إنجليزي)',function(s){return s.replace(/لا/g,'b').split('').map(function(c){return rev[c]!==undefined?rev[c]:c}).join('')}],
+['حذف المسافات الزايدة',function(s){return lines(s).map(function(l){return l.replace(/[ \t]+/g,' ').trim()}).join('\n')}],
+['حذف السطور الفاضية',function(s){return lines(s).filter(function(l){return l.trim()}).join('\n')}],
+['حذف السطور المكررة',function(s){var seen={};return lines(s).filter(function(l){if(seen[l])return false;seen[l]=1;return true}).join('\n')}],
+['ترتيب السطور أ-ي',function(s){return lines(s).sort(function(a,b){return a.localeCompare(b,'ar')}).join('\n')}],
+['عكس ترتيب السطور',function(s){return lines(s).reverse().join('\n')}],
+['كل شيء في سطر واحد',function(s){return s.replace(/\s*\n\s*/g,' ').trim()}],
+['UPPERCASE',function(s){return s.toUpperCase()}],
+['lowercase',function(s){return s.toLowerCase()}],
+['Title Case',function(s){return s.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase()})}],
+['عكس النص',function(s){return Array.from(s).reverse().join('')}],
+['ترقيم السطور',function(s){return lines(s).map(function(l,i){return (i+1)+'. '+l}).join('\n')}]
+];
+TOOLS.forEach(function(x){var b=document.createElement('button');b.className='chip';b.textContent=x[0];b.onclick=function(){if(!t.value)return;hist.push(t.value);t.value=x[1](t.value);stats();msg('تم: '+x[0])};$('tools').appendChild(b)});
+function msg(m){$('msg').textContent=m}
+function stats(){var s=t.value,w=(s.match(/\S+/g)||[]).length,L=s?s.split('\n').length:0,sen=(s.match(/[^.!؟?\n]+[.!؟?]+/g)||[]).length,ch=Array.from(s).length,ns=Array.from(s.replace(/\s/g,'')).length;
+var d=[['الحروف',ch],['بدون مسافات',ns],['الكلمات',w],['السطور',L],['الجمل',sen],['وقت القراءة',Math.max(w?1:0,Math.round(w/200))+' د']];
+$('stats').innerHTML=d.map(function(x){return '<div style="text-align:center;padding:8px;border:1px solid var(--line);border-radius:10px"><div class="note">'+x[0]+'</div><b>'+x[1]+'</b></div>'}).join('')}
+t.oninput=stats;stats();
+$('undo').onclick=function(){if(hist.length){t.value=hist.pop();stats();msg('تم التراجع')}};
+$('clr').onclick=function(){if(t.value){hist.push(t.value);t.value='';stats()}};
+$('copy').onclick=function(){if(!t.value)return;t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(function(){msg('اتنسخ ✅')},function(){msg(ok?'اتنسخ ✅':'انسخ يدوي')})}else msg(ok?'اتنسخ ✅':'انسخ يدوي')};
+})();
+</script>
+</body>
+</html>
